@@ -39,12 +39,12 @@ def results():
     print('Keyword Query is: ' + keywordquery)
     #print('Test Query is: ' + test)
 
-    url, score = mysearch.search(keywordquery)
+    url, score, title = mysearch.search(keywordquery)
 
     #sim = mysearch.searchsimcosine(keywordquery)
 
 
-    return render_template('results.html', query=keywordquery, results=zip(url, score))
+    return render_template('results.html', query=keywordquery, results=zip(title, url, score))
 
 
 
@@ -90,11 +90,16 @@ class theWhooshSearch(object):
 
             topTen = [hit['id'] for hit in results]
             topScore = [bit['pagerank'] for bit in results]
+            topDescription = [fit['description'] for fit in results]
 
-            print('The top Ten urls : {topTen}')
-            print('The top Ten scores: {topScore}')
+            #Grab the first part of the description and make it the title 
+            titleList = [string.split(" - ")[0] for string in topDescription]
 
-            return topTen, topScore
+            print(f"The top Ten urls : {topTen}")
+            print(f"The top Ten scores: {topScore}")
+            print(f"The top Ten url titles: {titleList}")
+
+            return topTen, topScore, titleList
 
     def index(self):
         #create schema which is backend for whoosh

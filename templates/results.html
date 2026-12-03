@@ -14,19 +14,16 @@
 		</h2>
 		
 		<table>
-			<thead>
-				<tr>
-					<th>url</th>
-					<th>score</th>
-					<!--<th>cosine similarity url</th>-->
-				</tr>
-			</thead>
 			<tbody>
-				{% for u, s in results %}
+				{% for t, u, s in results %}
 				<tr>
+					<div>{{t}}</div>
+					<div>{{u}}</div>
+					<div>{{s}}</div>
+					<div></div>
+					<!--<td>{{t}}</td>
 					<td>{{u}}</td>
-					<td>{{s}}</td>
-					<!--<td>{{si}}</td>-->
+					<td>{{s}}</td> -->
 				</tr>
 				{% endfor %}
 			</tbody>
