@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="Gaming Search Engine" content="HTML first page only">
+        <link rel="stylesheet" href= "{{ url_for('static',filename='styles/main.css') }}">
+            <!-- the above is the .css file connection for the html sheet-->
+        <meta name="author" content="Lyndsey Simon">
+        <title>Gaming search engine</title>
+    </head>
+
+    <body>
+        <form method = "get" action = "{{ url_for('results') }}">
+			<label for = "searchterm">What do you want to search for:</label>
+			<input type = "text" name = "searchterm" /><br />
+			<!--<input type = "text" name = 'test'/>-->
+			<input type = "submit" value="Search" />
+		</form>	
+
+		<a href="/my-link/">Hello World</a>
+
+
+    </body>
+</html>

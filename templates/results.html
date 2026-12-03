@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="Gaming Search Engine" content="HTML first page only">
+        <meta name="author" content="Lyndsey Simon">
+        <title>Results for Gaming Enging</title>
+    </head>
+
+    <body>
+		<h2>
+			<div id='redText'>You</div> <div class='blueText'>searched</div> for: {{query}}
+		</h2>
+		
+		<table>
+			<thead>
+				<tr>
+					<th>url</th>
+					<th>score</th>
+					<!--<th>cosine similarity url</th>-->
+				</tr>
+			</thead>
+			<tbody>
+				{% for u, s in results %}
+				<tr>
+					<td>{{u}}</td>
+					<td>{{s}}</td>
+					<!--<td>{{si}}</td>-->
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+		<form method="post" action="{{ url_for('index') }}">
+			<input type="submit" value="Return" />
+		</form>	
+
+    </body>
+</html>
