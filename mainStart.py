@@ -2,6 +2,7 @@ from flask import Flask, render_template, url_for, request
 #render_template looks at a 'templates' directory and grabs that html
 import whoosh
 import json
+import math
 from whoosh.index import create_in
 from whoosh.index import open_dir
 from whoosh.fields import Schema, TEXT, ID, KEYWORD, NUMERIC
@@ -10,9 +11,9 @@ from whoosh.qparser import QueryParser
 from whoosh.qparser import MultifieldParser
 from whoosh import qparser, sorting
 from whoosh import scoring  #this is the similar links based on query
+from whoosh.scoring import WeightingModel  #this is the similar links based on query
 
 app = Flask(__name__)
-
 
 @app.route('/', methods=['GET', 'POST'])
 def index():
@@ -43,10 +44,13 @@ def results():
 
     #sim = mysearch.searchsimcosine(keywordquery)
 
-
     return render_template('results.html', query=keywordquery, results=zip(title, url, score))
 
 
+def euclidNorm (termFrequency, searcher, fieldinSchema):
+    return
+     
+     
 
 class theWhooshSearch(object):
 
@@ -61,16 +65,7 @@ class theWhooshSearch(object):
     #TODO This is currently not working. May have to do this another way.
     def searchsimcosine(self, queryEntered):
 
-        #the below doesn't work because cosine isn't actually in whoosh
-        
-        with self.indexer.searcher(weighting = scoring.Cosine()) as searcher:
 
-            parser = QueryParser("description", schema = self.indexer.schema)
-            query = parser.parse(queryEntered)
-
-            results = searcher.search(query, limit = 10)
-
-            topTensimurls = [hit['id'] for hit in results]
             return topTensimurls
             
 
@@ -106,7 +101,8 @@ class theWhooshSearch(object):
         #id stores the URL 
         schema = Schema(
             id = ID(stored = True),
-            description = TEXT(stored = True),
+            description = TEXT(stored = True, vector = True),
+                #vector true needed to allows us to calculate Euclideon norm
             pagerank = NUMERIC(float, stored = True)
         )
 
@@ -126,10 +122,8 @@ class theWhooshSearch(object):
                 description = doc.get('text'),
                 pagerank=float(raw_pagerank)  # Enforces floating-point format
             )
-			
         writer.commit()
         self.indexer = indexer
-		
 		
 
 if __name__ == '__main__':

@@ -1,0 +1,15 @@
+/*Just something to get us started, this is how you comment*/
+
+.content{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;            /*alighns child element main axis of container, centers ver*/
+    align-items: center;                /*center our words horizontally*/
+    text-align: center;                 /*aligns text up and down*/ 
+    height: 100%;
+    margin: 0;
+    margin-left: 20px;
+    min-height: 100vh;                      /*minimum height for our container*/
+    font-family: "Gill Sans", sans-serif;  /*test font to fill in*/
+    color: rgb(42, 101, 64);             /*Test base text color*/
+}

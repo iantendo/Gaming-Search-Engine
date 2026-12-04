@@ -4,23 +4,23 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="Gaming Search Engine" content="HTML first page only">
-        <link rel="stylesheet" href= "{{ url_for('static',filename='static/styles/main.css') }}">
+        <link rel = "stylesheet" type= "text/css" href="{{ url_for('static', filename='styles/main.css') }}">
             <!-- the above is the .css file connection for the html sheet-->
         <meta name="author" content="Lyndsey Simon">
         <title>Gaming search engine</title>
     </head>
 
     <body>
-        <div class = "Background"></div><!-- Background handled by CSS -->
-        <form method = "get" action = "{{ url_for('results') }}">
-			<label for = "searchterm">What do you want to search for:</label>
-			<input type = "text" name = "searchterm" /><br />
-			<!-- class button can change the look of button  -->
-			<input type = "submit" value="Search" class = "button"/>
-		</form>	
+        <main class = "content">
+            <div class = "Background"></div><!-- Background handled by CSS -->
+            <form method = "get" action = "{{ url_for('results') }}">
+                <label for = "searchterm">What do you want to search for:</label>
+                <input type = "text" name = "searchterm" /><br />
+                <!-- class button can change the look of button  -->
+                <input type = "submit" value="Search" class = "button"/>
+            </form>	
 
-		<a href="/my-link/">Hello World</a>
-
-
+            <a href="/my-link/">Hello World</a>
+        </main>
     </body>
 </html>
