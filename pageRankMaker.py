@@ -6,7 +6,7 @@ import pandas as pd
 Debug = 1
 
 #can change test file here.
-theFile = "SampleofData500.json"
+theFile = "indexes/SampleofData25000.json"
 
 def PageRank(adj_matx, c = .9, tolerance = 1e-6, maxIterations = 20):
     lenmtrx = len(adj_matx)
@@ -82,7 +82,7 @@ def organizePandasandPrint(incomingFile):
     if Debug == 1: print(f"Our urls with page rank : {pgs_dataFrame}")
 
     # Export directly to a JSON file
-    pgs_dataFrame.to_json("outputpagerank.json", orient="records", indent=4)
+    pgs_dataFrame.to_json("outputpagerank25000.json", orient="records", indent=4)
 
     return
 
