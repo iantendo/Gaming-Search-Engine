@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="Gaming Search Engine" content="HTML first page only">
+        <link rel = "stylesheet" type= "text/css" href="{{ url_for('static', filename='styles/multiR.css') }}">
+            <!-- the above is the .css file connection for the html sheet-->
+        <meta name="author" content="Lyndsey Simon">
+        <title>Gaming search engine</title>
+    </head>
+
+    <body>
+        <h2>
+			<div id='redText'>You</div> <div class='blueText'>searched</div> for: {{query}}
+		</h2>
+		
+		<table>
+			<tbody>
+				{% for t, u, s in results %}
+				<tr>
+					<div>{{t}}</div>
+					<div>{{u}}</div>
+					<div>{{s}}</div>
+					<div></div>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+        <form method="post" action="{{ url_for('index') }}">
+			<input type="submit" value="Return" />
+		</form>	
+    </body>
+</html>

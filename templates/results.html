@@ -12,6 +12,9 @@
 	<body>
 		<h2>
 			<div id='redText'>You</div> <div class='blueText'>searched</div> for: {{query}}
+			<form method = "get" action = "{{ url_for('multichoice') }}">
+                <input type = "submit" value="multichoice" class = "button"/>
+            </form>	
 		</h2>
 		
 		<table>

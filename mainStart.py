@@ -10,7 +10,7 @@ from whoosh.fields import * #is supposed to be the same as above but was giving 
 from whoosh.qparser import QueryParser
 from whoosh.qparser import MultifieldParser
 from whoosh import qparser, sorting
-from whoosh import scoring  #this is the similar links based on query
+from whoosh import scoring, query  #this is the similar links based on query
 from whoosh.scoring import WeightingModel  #this is the similar links based on query
 
 app = Flask(__name__)
@@ -20,13 +20,32 @@ def index():
     print('Hiya') #testline
     return render_template('index.html')
 
-@app.route('/my-link/') #testline test click
-def my_link():
-    print('we clicked')
-    return 'Click'
+@app.route('/multichoice/', methods = ['GET', 'POST'])
+def multichoice():
+    print('jump to multichoice')
+    framework_options = ['shooter', 'platformer', 'mmo', 'puzzle', 'openworld']
+
+    return render_template('multi.html', options = framework_options)
 
 
-@app.route('/results/', methods=['GET', 'POST'])
+@app.route('/multiresult/', methods = ['GET', 'POST']) 
+def multiresult():
+    global mysearch
+    selected_frameworks = [] #list that we will drop selected into
+
+    if request.method == 'POST':
+        data = request.form
+    else:
+        data = request.args
+
+    selected_frameworks = data.getlist('frameworks')
+
+    url, score, title = mysearch.multisearch(selected_frameworks)
+
+    return render_template('multiresult.html', query = selected_frameworks, results=zip(title, url, score))
+
+
+@app.route('/results/', methods = ['GET', 'POST'])
 def results():
     global mysearch
     if request.method == 'POST':
@@ -68,8 +87,31 @@ class theWhooshSearch(object):
 
             return topTensimurls
             
+    #will measure the listed terms in TF-IDF with whoosh
+    def multisearch(self, listEntered):
+        with self.indexer.searcher(weighting = scoring.TF_IDF()) as searcher:
+            
+            #query.Term Matches documents containing the given term (fieldname+text pair).
+            term_queries = [query.Term("description", term) for term in listEntered]
 
+            #need to do this in an OR maner / Matches documents that match ANY of the subqueries.
+            combinedQuery = query.Or(term_queries)
 
+            result = searcher.search(combinedQuery, limit = 10)
+
+            topTen = [hit['id'] for hit in result]
+            topDescription = [fit['description'] for fit in result]
+            topScore = [hit.score for hit in result]
+
+            titleList = [string.split(" - ")[0] for string in topDescription]
+
+            print(f"The top Ten urls : {topTen}")
+            print(f"The top Ten url titles: {titleList}")
+
+            return(topTen, topScore, titleList)
+
+    #The page ranking was pre prepped. THis goes in and finds 
+        #the matching query and spits out the highest top 10 ranking.
     def search(self, queryEntered):
 
         with self.indexer.searcher() as searcher:
