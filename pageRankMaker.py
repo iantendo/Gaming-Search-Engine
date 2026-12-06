@@ -54,7 +54,12 @@ def PageRank(adj_matx, c = .9, tolerance = 1e-6, maxIterations = 20):
 def organizePandasandPrint(incomingFile):
 
     #open Json and load the json file to work through
-    with open(incomingFile, 'r', encoding='utf-8') as f:
+
+    #with open(incomingFile, 'r', encoding='utf-8') as f:
+        #jsonData = json.load(f)
+    # Fix using 'ignore' (skips the bad bytes)
+    
+    with open(incomingFile, 'r', encoding='utf-8', errors='ignore') as f:    
         jsonData = json.load(f)
 
     urls = jsonData["urlList"]

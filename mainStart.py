@@ -23,7 +23,10 @@ def index():
 @app.route('/multichoice/', methods = ['GET', 'POST'])
 def multichoice():
     print('jump to multichoice')
-    framework_options = ['shooter', 'platformer', 'mmo', 'puzzle', 'openworld']
+    framework_options = ['shooter', 'casual', 'rpg', 'simulation', 'racing',
+        'sports', 'metroidvania', 'shmup', 'fighting', 'arcade', 'rhythm',
+        'horror', 'strategy', 'space', 'sci-fi', 'tower', 'rogue-like', 'adventure',
+        'platformer', 'mmo', 'puzzle', 'openworld']
 
     return render_template('multi.html', options = framework_options)
 
@@ -105,8 +108,9 @@ class theWhooshSearch(object):
 
             titleList = [string.split(" - ")[0] for string in topDescription]
 
-            print(f"The top Ten urls : {topTen}")
-            print(f"The top Ten url titles: {titleList}")
+            #TESTLINES uncomment to debug
+            #print(f"The top Ten urls : {topTen}")
+            #print(f"The top Ten url titles: {titleList}")
 
             return(topTen, topScore, titleList)
 
@@ -132,9 +136,10 @@ class theWhooshSearch(object):
             #Grab the first part of the description and make it the title 
             titleList = [string.split(" - ")[0] for string in topDescription]
 
-            print(f"The top Ten urls : {topTen}")
-            print(f"The top Ten scores: {topScore}")
-            print(f"The top Ten url titles: {titleList}")
+            #TESTLINES uncomment to debug
+            #print(f"The top Ten urls : {topTen}")
+            #print(f"The top Ten scores: {topScore}")
+            #print(f"The top Ten url titles: {titleList}")
 
             return topTen, topScore, titleList
 
