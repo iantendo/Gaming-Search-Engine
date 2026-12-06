@@ -12,6 +12,7 @@
 
     <body>
         <main class = "content">
+			<h1>GAMERS R US</h1>
             <div class = "multigroup">
                 <!--
                 <form method = "get" action = "{{ url_for('multiresult') }}">
@@ -24,7 +25,9 @@
                 </form>	-->
                 <form action="/multiresult/" method="POST">
                     {% for option in options %}
-                        <input type="checkbox" name="frameworks" value="{{ option }}"> {{ option }}<br>
+						<label class="checkbox-label">
+							<input type="checkbox" name="frameworks" value="{{ option }}"> {{ option }}<br>
+						</label>
                     {% endfor %}
                     <button type="submit">Submit</button>
                 </form>
