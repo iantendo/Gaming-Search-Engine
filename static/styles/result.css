@@ -21,7 +21,7 @@ h2 {
 }
 
 a {
-	color: rgb(102, 102, 104);
+	color: deepskyblue;
 }
 
 .container {
@@ -31,7 +31,7 @@ a {
 }
 
 body {
-	color: rgb(102, 102, 104);
+	color: rgb(255, 255, 255);
 	background-color: rgb(35, 34, 50);
 	font-family: "PixelifySans", sans-serif;
 	font-size: 1.5rem;
