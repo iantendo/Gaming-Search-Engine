@@ -10,21 +10,20 @@
 	</head>
 
 	<body>
-		<h2>
-			<div id='redText'>You</div> <div class='blueText'>searched</div> for: {{query}}
-			<form method = "get" action = "{{ url_for('multichoice') }}">
-                <input type = "submit" value="multichoice" class = "button"/>
-            </form>	
-		</h2>
-		
+		<div class="container">
+			<h1>GAMERS R US</h1>
+			<form method="post" action="{{ url_for('index') }}">
+				<input type="submit" value="New search" class="button"/>
+			</form>
+		</div>
+		<h2>You searched for: {{query}}</h2>
 		<table>
 			<tbody>
 				{% for t, u, s in results %}
 				<tr>
-					<div>{{t}}</div>
-					<div>{{u}}</div>
-					<div>{{s}}</div>
-					<div></div>
+					<div>{{t}} - <a href={{u}}>{{u}}</a></div>
+					<div>PageRank Score: {{s}}</div>
+					<br/>
 					<!--<td>{{t}}</td>
 					<td>{{u}}</td>
 					<td>{{s}}</td> -->
@@ -32,9 +31,5 @@
 				{% endfor %}
 			</tbody>
 		</table>
-		<form method="post" action="{{ url_for('index') }}">
-			<input type="submit" value="Return" />
-		</form>	
-
     </body>
 </html>
