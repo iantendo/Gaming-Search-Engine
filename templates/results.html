@@ -15,6 +15,9 @@
 			<form method="post" action="{{ url_for('index') }}">
 				<input type="submit" value="New search" class="button"/>
 			</form>
+			<form action="{{ url_for('multichoice') }}" method="GET">
+				<button type="submit" class="button">Go to Multi-Choice</button>
+			</form>
 		</div>
 		<h2>You searched for: {{query}}</h2>
 		<table>
