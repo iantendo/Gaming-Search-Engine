@@ -1,0 +1,44 @@
+@font-face {
+	font-family: "PixelifySans";
+	src: url("fonts/PixelifySans-Regular.ttf") format("truetype");
+	font-weight: 400;
+	font-style: normal;
+}
+
+h1 {
+	font-size: 4rem;
+	font-weight: 400;
+	line-height: 1.0;
+	color: rgb(101, 151, 100);
+	margin-bottom: 8px;
+	margin-top: 0px;
+}
+
+h2 {
+	font-weight: 200;
+	margin-bottom: 8px;
+	margin-top: 0px;
+}
+
+a {
+	color: rgb(102, 102, 104);
+}
+
+.container {
+	display: flex;
+	align-items: center;
+	gap: 60px;
+}
+
+body {
+	color: rgb(102, 102, 104);
+	background-color: rgb(35, 34, 50);
+	font-family: "PixelifySans", sans-serif;
+	font-size: 1.5rem;
+}
+
+button, input[type="submit"] {
+	font-family: "PixelifySans", sans-serif;
+	font-size: 32px;
+	font-weight: 400;
+}
